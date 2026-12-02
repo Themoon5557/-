@@ -1,0 +1,38 @@
+name: Generate voiceover (Gemini TTS)
+on:
+  push:
+    paths: ['tts/*.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate missing audio
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          set -e
+          sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg jq >/dev/null
+          for f in tts/*.txt; do
+            out="${f%.txt}.wav"
+            [ -f "$out" ] && continue
+            voice=$(grep -m1 '^#voice:' "$f" | cut -d: -f2 | tr -d ' ' || true); voice=${voice:-Orus}
+            style=$(grep -m1 '^#style:' "$f" | cut -d: -f2- || true)
+            text=$(grep -v '^#' "$f")
+            jq -n --arg t "${style}
+          ${text}" --arg v "$voice" '{contents:[{parts:[{text:$t}]}],generationConfig:{responseModalities:["AUDIO"],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:$v}}}}}' > req.json
+            curl -sS -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent" \
+              -H "x-goog-api-key: $GEMINI_API_KEY" -H 'Content-Type: application/json' -d @req.json > res.json
+            jq -r '.candidates[0].content.parts[0].inlineData.data // empty' res.json | base64 -d > out.pcm || true
+            if [ ! -s out.pcm ]; then echo "TTS failed for $f"; jq '.error' res.json; exit 1; fi
+            ffmpeg -loglevel error -y -f s16le -ar 24000 -ac 1 -i out.pcm "$out"
+          done
+          rm -f req.json res.json out.pcm
+      - name: Commit audio
+        run: |
+          git config user.name "tts-bot"; git config user.email "tts-bot@users.noreply.github.com"
+          git add tts/*.wav 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Add generated voiceover" && git push)
