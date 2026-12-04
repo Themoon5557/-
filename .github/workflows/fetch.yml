@@ -1,0 +1,28 @@
+name: Fetch media files
+on:
+  push:
+    paths: ['fetch/*.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download listed files
+        run: |
+          set -e
+          for list in fetch/*.txt; do
+            dir="fetch/$(basename "$list" .txt)"; mkdir -p "$dir"
+            while read -r url name; do
+              [ -z "$url" ] && continue
+              [ -f "$dir/$name" ] && continue
+              curl -fsSL --retry 3 --max-time 60 "$url" -o "$dir/$name"
+            done < "$list"
+          done
+      - name: Commit files
+        run: |
+          git config user.name "fetch-bot"; git config user.email "fetch-bot@users.noreply.github.com"
+          git add fetch
+          git diff --cached --quiet || (git commit -m "Add fetched media" && git push)
