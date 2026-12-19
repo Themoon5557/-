@@ -123,8 +123,15 @@ def s_cta(t, D):
             d = ImageDraw.Draw(fr); d.ellipse((hx - r, hy - r, hx + r, hy + r), fill=NAV + (150,), outline=WHT + (255,), width=4)
     stripl(fr, t); trans(fr, t, D); return fr
 
+def _soc_pill(label, handle, col):
+    a = text_img(label, 800, 30, (255, 255, 255)); b = text_img(handle, 800, 34, (255, 255, 255), rtl=False)
+    w = a.width + b.width + 70; h = 74; p = rrect(w, h, 37, col)
+    p.alpha_composite(a, (w - 25 - a.width, (h - a.height) // 2)); p.alpha_composite(b, (25, (h - b.height) // 2)); return p
+SOC = [_soc_pill('يوتيوب', '@elkholytech', (220, 38, 38)), _soc_pill('تيك توك', '@mohamed_elkholy010', (17, 17, 17))]
 def s_close(t, D):
-    fr = scene_close(t, D); trans(fr, t, D, tout=False); return fr
+    fr = scene_close(t, D)
+    appear(fr, SOC[0], W / 2, 1715, t, 2.4, 0.5); appear(fr, SOC[1], W / 2, 1805, t, 2.6, 0.5)
+    trans(fr, t, D, tout=False); return fr
 
 def render(name, fn, D, out=OUT):
     os.makedirs(out, exist_ok=True); tmp = f'{out}/{name}.tmp.mp4'
