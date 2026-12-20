@@ -107,6 +107,7 @@ def s_2(t, D):
         im = wbub(w).rotate(ang, expand=True, resample=Image.BICUBIC)
         put(fr, im, x, y + 6 * math.sin(t * 1.1 + i), p)
     appear(fr, text_img('حتى لو كلامك مبعثر', 700, 44, GRY), W / 2, 1715, t, D * 0.72, 0.5)
+    side_photo(fr, t, 1020)
     stripl(fr, t); trans(fr, t, D); return fr
 
 def ubub(txt, n=None, maxw=760, size=44):
@@ -198,6 +199,7 @@ def s_5(t, D):
     put(fr, LENS, lx, ly + 6 * math.sin(t * 1.2), smooth(prog(t, 1.0, 1.5)))
     appear(fr, chip('الأسماء', AMB, INK), W / 2 + 190, 1320, t, D * 0.55, 0.5)
     appear(fr, chip('الأرقام', AMB, INK), W / 2 - 190, 1320, t, D * 0.65, 0.5)
+    side_photo(fr, t, 1520)
     stripl(fr, t); trans(fr, t, D); return fr
 
 CT1 = text_img('لا توقف هنا!', 900, 110, INK); CT2 = text_img('شاركه مع زملائك ووفّر عليهم الكتابة', 800, 52, COR)

@@ -123,15 +123,49 @@ def s_cta(t, D):
             d = ImageDraw.Draw(fr); d.ellipse((hx - r, hy - r, hx + r, hy + r), fill=NAV + (150,), outline=WHT + (255,), width=4)
     stripl(fr, t); trans(fr, t, D); return fr
 
-def _soc_pill(label, handle, col):
-    a = text_img(label, 800, 30, (255, 255, 255)); b = text_img(handle, 800, 34, (255, 255, 255), rtl=False)
-    w = a.width + b.width + 70; h = 74; p = rrect(w, h, 37, col)
-    p.alpha_composite(a, (w - 25 - a.width, (h - a.height) // 2)); p.alpha_composite(b, (25, (h - b.height) // 2)); return p
-SOC = [_soc_pill('يوتيوب', '@elkholytech', (220, 38, 38)), _soc_pill('تيك توك', '@mohamed_elkholy010', (17, 17, 17))]
+def _yt_icon(size=70):
+    S = 4; n = size * S; im = Image.new('RGBA', (n, n), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0.16 * n, n - 1, 0.84 * n), 0.22 * n, fill=(255, 255, 255, 255))
+    d.polygon([(0.4 * n, 0.33 * n), (0.4 * n, 0.67 * n), (0.7 * n, 0.5 * n)], fill=(220, 38, 38, 255)); return im.resize((size, size), Image.LANCZOS)
+def _tt_icon(size=70):
+    S = 4; n = size * S; im = Image.new('RGBA', (n, n), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.ellipse((0.12 * n, 0.58 * n, 0.5 * n, 0.92 * n), fill=(255, 255, 255, 255)); d.rectangle((0.4 * n, 0.1 * n, 0.5 * n, 0.76 * n), fill=(255, 255, 255, 255))
+    d.polygon([(0.5 * n, 0.1 * n), (0.86 * n, 0.24 * n), (0.86 * n, 0.4 * n), (0.5 * n, 0.27 * n)], fill=(255, 255, 255, 255)); return im.resize((size, size), Image.LANCZOS)
+def _follow_btn(label, handle, col, icon):
+    w, h = 880, 150; p = rrect(w, h, 75, col)
+    cir = rrect(110, 110, 55, (255, 255, 255), 45); cir.alpha_composite(icon, ((110 - icon.width) // 2, (110 - icon.height) // 2)); p.alpha_composite(cir, (w - 20 - 110, 20))
+    a = text_img(label, 800, 42, (255, 255, 255)); p.alpha_composite(a, (w - 150 - a.width, 14))
+    b = text_img(handle, 700, 36, (255, 255, 255), rtl=False); p.alpha_composite(b, (w - 150 - b.width, 78))
+    c = text_img('+ متابعة', 800, 36, col); cp = rrect(c.width + 40, 76, 38, (255, 255, 255)); cp.alpha_composite(c, (20, (76 - c.height) // 2)); p.alpha_composite(cp, (28, (h - 76) // 2))
+    return shadowed(p, 75, 8, 35)
+FOLLOW = [_follow_btn('تابع قناتنا على يوتيوب', '@elkholytech', (220, 38, 38), _yt_icon()),
+          _follow_btn('تابعنا على تيك توك', '@mohamed_elkholy010', (17, 17, 17), _tt_icon())]
+CLOSE_D = 5.0
+PH_CL = circle_crop(PHOTO_SRC, 285, 285, 278, 210)
 def s_close(t, D):
-    fr = scene_close(t, D)
-    appear(fr, SOC[0], W / 2, 1715, t, 2.4, 0.5); appear(fr, SOC[1], W / 2, 1805, t, 2.6, 0.5)
+    fr = BG.copy(); put(fr, WHITE_BG, W / 2, H / 2, smooth(prog(t, 0, 0.6)))
+    d = ImageDraw.Draw(fr); d.rectangle((0, 0, W, 18), fill=CYAN + (255,)); d.rectangle((0, H - 18, W, H), fill=AMBER + (255,))
+    p = prog(t, 0.25, 0.8)
+    if p > 0: put(fr, LOGO_C.resize((340, 340), Image.LANCZOS), W / 2, 400, ease(p), 0.9 + 0.1 * ease(p))
+    appear(fr, CT, W / 2, 660, t, 0.6); appear(fr, CA, W / 2, 760, t, 0.75)
+    appear(fr, CF, W / 2, 930, t, 0.9, kind='pop')
+    appear(fr, PH_CL, W / 2, 1180, t, 1.1, kind='pop'); appear(fr, NM_C, W / 2, 1335, t, 1.3)
+    appear(fr, FOLLOW[0], W / 2, 1520, t, 1.5, 0.5); appear(fr, FOLLOW[1], W / 2, 1700, t, 1.8, 0.5)
     trans(fr, t, D, tout=False); return fr
+
+# ---- side photo badge (supports the channels during the clip)
+def _side_badge():
+    ph = circle_crop(PHOTO_SRC, 285, 285, 278, 128); s = 152
+    im = Image.new('RGBA', (s, s), (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.ellipse((0, 0, s - 1, s - 1), fill=COR + (255,)); d.ellipse((6, 6, s - 7, s - 7), fill=(255, 255, 255, 255))
+    im.alpha_composite(ph, ((s - 128) // 2, (s - 128) // 2))
+    yt = rrect(64, 64, 32, (220, 38, 38)); yt.alpha_composite(_yt_icon(44), (10, 10))
+    tt = rrect(64, 64, 32, (17, 17, 17)); tt.alpha_composite(_tt_icon(40), (12, 12))
+    out = Image.new('RGBA', (s + 20, s + 50), (0, 0, 0, 0)); out.alpha_composite(im, (10, 0))
+    out.alpha_composite(yt, (out.width // 2 - 68, s - 14)); out.alpha_composite(tt, (out.width // 2 + 4, s - 14))
+    return shadowed(out, 70, 6, 30)
+SIDE = _side_badge()
+def side_photo(fr, t, y, t0=0.9, x=None):
+    a = smooth(prog(t, t0, t0 + 0.6)); put(fr, SIDE, (x or W - 105) + 40 * (1 - a), y + 6 * math.sin(t * 1.1), a)
 
 def render(name, fn, D, out=OUT):
     os.makedirs(out, exist_ok=True); tmp = f'{out}/{name}.tmp.mp4'

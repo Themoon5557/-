@@ -122,6 +122,7 @@ def s_3(t, D):
     for i, ((s, c), x) in enumerate(zip(parts, xs)):
         im = pill(s, c) if s not in '×=' else text_img(s, 900, 80, c, rtl=False)
         appear(fr, im, x, 1500, t, t0 + i * 0.35, 0.5, kind='pop')
+    side_photo(fr, t, 1300)
     stripl(fr, t); trans(fr, t, D); return fr
 
 CIRC = [(-250, 830, 0, IND), (260, 800, 0, COR), (-20, 1420, 0, GRN)]
@@ -171,6 +172,7 @@ def s_5(t, D):
         put(fr, map_pin(100, GRN), x0, y - 70, b)
         s = smooth(prog(t, t0 + 1.0, t0 + 2.2)); put(fr, map_pin(100, (220, 38, 38)), x0 + (x1 - x0) * s, y - 70, b)
         appear(fr, text_img('حوالي 300 متر بعيد عن مكانك!', 900, 66, COR), W / 2, 1460, t, t0 + 2.0, 0.5)
+    side_photo(fr, t, 640)
     stripl(fr, t); trans(fr, t, D); return fr
 
 def building(w=300, h=520):
@@ -207,6 +209,7 @@ def s_6(t, D):
                 y = 470 + j * 26; al = int(200 * (1 - j / 6) * a); d.line((x, y, x, y + 14), fill=(220, 38, 38, al), width=6)
     appear(fr, text_img('الإشارة تضعف', 800, 54, (220, 38, 38)), W / 2, 1180, t, D * 0.15, 0.5)
     appear(fr, B1, W / 2 + 200, 1420, t, D * 0.48, 0.6, kind='pop'); appear(fr, B2, W / 2 - 200, 1420, t, D * 0.60, 0.6, kind='pop')
+    side_photo(fr, t, 880)
     stripl(fr, t); trans(fr, t, D); return fr
 
 CT1 = text_img('معلومة تستاهل تنتشر!', 900, 96, INK); CT2 = text_img('شاركها مع اللي يحب يعرف كيف تشتغل الأشياء', 800, 46, COR)
