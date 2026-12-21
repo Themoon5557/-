@@ -3,6 +3,49 @@ PAL = ((250, 247, 240), (37, 99, 235), (17, 24, 39), (17, 24, 39), (100, 106, 12
 HTAG = 'AI AGENTS'; FIRST = 's1'; OUT = 'a4scenes'; CTA_T = [1.6, 4.4, 5.8]
 exec(open('/home/claude/work/base.py').read())
 TAG = 'وكلاء الذكاء الاصطناعي'
+CYN = (34, 211, 238); VIO = (139, 92, 246)
+def pulse_bot(size, t, side):
+    S = 3; n = size * S; im = Image.new('RGBA', (n, int(n * 1.25)), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    def L(a, b, t_): return tuple(int(a[i] * (1 - t_) + b[i] * t_) for i in range(3))
+    # body
+    d.rounded_rectangle((0.22 * n, 0.72 * n, 0.78 * n, 1.18 * n), 0.14 * n, fill=(30, 41, 82, 255))
+    d.rounded_rectangle((0.36 * n, 0.84 * n, 0.64 * n, 0.92 * n), 0.04 * n, fill=CYN + (255,))
+    # pointing arm toward content
+    sx = 0.78 * n if side == 'L' else 0.22 * n; ex = sx + (0.2 * n if side == 'L' else -0.2 * n)
+    wave = math.sin(t * 3) * 0.04 * n
+    d.line((sx, 0.86 * n, ex, 0.70 * n + wave), fill=(30, 41, 82, 255), width=int(0.07 * n)); d.ellipse((ex - 0.05 * n, 0.65 * n + wave, ex + 0.05 * n, 0.75 * n + wave), fill=VIO + (255,))
+    # head
+    d.rounded_rectangle((0.12 * n, 0.18 * n, 0.88 * n, 0.70 * n), 0.2 * n, fill=(241, 245, 255, 255), outline=(30, 41, 82, 255), width=int(0.03 * n))
+    d.rounded_rectangle((0.2 * n, 0.28 * n, 0.8 * n, 0.6 * n), 0.13 * n, fill=(15, 23, 42, 255))
+    blink = (t % 3.2) < 0.12
+    for ex_ in (0.38, 0.62):
+        if blink: d.rounded_rectangle(((ex_ - 0.06) * n, 0.43 * n, (ex_ + 0.06) * n, 0.46 * n), 0.01 * n, fill=CYN + (255,))
+        else: d.ellipse(((ex_ - 0.06) * n, 0.37 * n, (ex_ + 0.06) * n, 0.51 * n), fill=CYN + (255,))
+    # antenna with pulse dot
+    d.line((0.5 * n, 0.18 * n, 0.5 * n, 0.06 * n), fill=(30, 41, 82, 255), width=int(0.03 * n))
+    g = 0.5 + 0.5 * math.sin(t * 5); c = L(CYN, VIO, g); r = (0.045 + 0.015 * g) * n
+    d.ellipse((0.5 * n - r, 0.06 * n - r, 0.5 * n + r, 0.06 * n + r), fill=c + (255,))
+    return im.resize((size, int(size * 1.25)), Image.LANCZOS)
+def add_bot(fr, t, D, side='L'):
+    a = smooth(prog(t, 0.6, 1.1)) * (1 - smooth(prog(t, D - 0.5, D)))
+    if a <= 0: return
+    x = 135 if side == 'L' else W - 135; y = 1610 + math.sin(t * 2.2) * 14
+    put(fr, pulse_bot(180, t, side), x, y, a)
+PH_S = None
+def add_me(fr, t, D, side='R', t0=0.6):
+    global PH_S
+    if PH_S is None:
+        src = Image.open('/home/claude/work/photo_src.png').convert('RGBA'); s_ = min(src.size); src = src.crop((0, 0, s_, s_)).resize((150, 150), Image.LANCZOS)
+        m = Image.new('L', (600, 600), 0); ImageDraw.Draw(m).ellipse((0, 0, 599, 599), fill=255); m = m.resize((150, 150), Image.LANCZOS)
+        ring = Image.new('RGBA', (510, 510), (0, 0, 0, 0)); rd = ImageDraw.Draw(ring)
+        for i in range(360):
+            u = abs(((i + 135) % 360) - 180) / 180; c = tuple(int(CYN[k] * (1 - u) + VIO[k] * u) for k in range(3)); rd.arc((0, 0, 509, 509), i, i + 1.5, fill=c + (255,), width=24)
+        ring = ring.resize((170, 170), Image.LANCZOS); p = Image.new('RGBA', (150, 150)); p.paste(src, (0, 0), m); ring.alpha_composite(p, (10, 10)); PH_S = shadowed(ring)
+    a = smooth(prog(t, t0, t0 + 0.5)) * (1 - smooth(prog(t, D - 0.5, D)))
+    if a <= 0: return
+    x = 140 if side == 'L' else W - 140; y = 1600 + math.sin(t * 2.0) * 12
+    put(fr, PH_S, x, y, a, 0.8 + 0.2 * back(prog(t, t0, t0 + 0.6)))
+
 AG = {'D': ('Dots', 'OpenAI', (245, 180, 0), (255, 246, 214)), 'M': ('Muse', 'Meta', (59, 130, 246), (226, 236, 255)),
       'G': ('Grok Bot', 'xAI', (17, 24, 39), (232, 234, 240)), 'C': ('Claude Duet', 'Anthropic', (217, 119, 87), (253, 236, 226))}
 WH = (255, 255, 255)
@@ -37,6 +80,7 @@ def s_1(t, D):
         x = W / 2 + (170 if i % 2 == 0 else -170); y = 720 + (i // 2) * 340; t0 = 1.0 + i * 0.35
         put(fr, TILES[k], x, y + float_y(t, i) * 0.6, smooth(prog(t, t0, t0 + 0.45)), 0.6 + 0.4 * back(prog(t, t0, t0 + 0.55)))
     appear(fr, pill('مين الأنسب لك؟', COR), W / 2, 1460, t, 6.9, 0.5)
+    add_me(fr, t, D, 'R', 0.8)
     stripl(fr, t); trans(fr, t, D, tin=False); return fr
 
 def s_2(t, D):
@@ -52,6 +96,7 @@ def s_2(t, D):
         a = smooth(prog(t, t0, t0 + 0.5)); y = 1230 + i * 130
         c = rrect(760, 104, 30, WH); tx = text_img(s, 800, 44, INK); c.alpha_composite(tx, (760 - 110 - tx.width, (104 - tx.height) // 2))
         put(fr, shadowed(c), W / 2 + (1 - a) * 160, y, a); put(fr, CHK, W / 2 + 320, y, smooth(prog(t, t0 + 0.3, t0 + 0.7)), 1.3)
+    add_bot(fr, t, D, 'L')
     stripl(fr, t); trans(fr, t, D); return fr
 
 def bubble(s, me, w=640):
@@ -68,6 +113,7 @@ def s_3(t, D):
     if ab > 0:
         for i, (s, c) in enumerate([('موافق', (34, 197, 94)), ('تعديل', (148, 163, 184))]): put(fr, pill(s, c), W / 2 - 110 + i * 220, 1120, ab)
     appear(fr, pill('في تطبيقه أو داخل واتساب', INK), W / 2, 1420, t, 3.6, 0.5)
+    add_bot(fr, t, D, 'R')
     stripl(fr, t); trans(fr, t, D); return fr
 
 def bot(col, size=150):
@@ -92,6 +138,7 @@ def s_4(t, D):
             ph = (t * 1.4 + i * 0.33) % 1; x = W / 2 + (i - 1) * 300
             d.rounded_rectangle((x - 80, 1290, x + 80, 1306), 8, fill=(220, 224, 232, int(255 * k))); d.rounded_rectangle((x - 80, 1290, x - 80 + 160 * ph, 1306), 8, fill=ROLES[i][1] + (int(255 * k),))
     appear(fr, pill('يشتغلون مع بعض في نفس الوقت', INK), W / 2, 1440, t, 6.7, 0.5)
+    add_bot(fr, t, D, 'L')
     stripl(fr, t); trans(fr, t, D); return fr
 
 def sun(size=60):
@@ -117,6 +164,7 @@ def s_5(t, D):
     if ab > 0:
         for i, (s, c) in enumerate([('موافقة', (34, 197, 94)), ('تعديل', (148, 163, 184))]): put(fr, pill(s, c), W / 2 - 120 + i * 240, 1270, ab)
         put(fr, CHK, W / 2 - 250, 1270, smooth(prog(t, 8.4, 8.8)), 1.3)
+    add_bot(fr, t, D, 'R')
     stripl(fr, t); trans(fr, t, D); return fr
 
 ROLE6 = {'D': 'شغل ما يوقف', 'M': 'حياتك اليومية', 'G': 'فريق كامل', 'C': 'شغل جاهز'}
@@ -134,6 +182,7 @@ def s_6(t, D):
         x = W / 2 + (225 if i % 2 == 0 else -225); y = 700 + (i // 2) * 380
         on = 1 if t >= times[k] else 0; sc = 1 + 0.06 * math.sin(min(1, max(0, (t - times[k]) / 0.4)) * math.pi)
         put(fr, C6[(k, on)], x, y, smooth(prog(t, 0.5 + i * 0.15, 0.9 + i * 0.15)), sc)
+    add_bot(fr, t, D, 'L')
     stripl(fr, t); trans(fr, t, D); return fr
 
 def opt(k, on):
@@ -152,6 +201,7 @@ def s_7(t, D):
     for i, k in enumerate('DMGC'):
         a = smooth(prog(t, 5.0 + i * 0.12, 5.4 + i * 0.12)); put(fr, O7[(k, 1 if k == sel else 0)], W / 2 + (1 - a) * 120, 720 + i * 150, a)
     appear(fr, pill('اكتبه في التعليقات', COR), W / 2, 1400, t, 7.0, 0.5)
+    add_me(fr, t, D, 'L', 0.5); add_bot(fr, t, D, 'R')
     stripl(fr, t); trans(fr, t, D); return fr
 
 CT1 = text_img('لا توقف هنا!', 900, 110, INK); CT2 = text_img('شارك المقطع مع كل واحد يحب التقنية', 900, 52, COR)
