@@ -40,11 +40,12 @@ def add_me(fr, t, D, side='R', t0=0.6):
         ring = Image.new('RGBA', (510, 510), (0, 0, 0, 0)); rd = ImageDraw.Draw(ring)
         for i in range(360):
             u = abs(((i + 135) % 360) - 180) / 180; c = tuple(int(CYN[k] * (1 - u) + VIO[k] * u) for k in range(3)); rd.arc((0, 0, 509, 509), i, i + 1.5, fill=c + (255,), width=24)
-        ring = ring.resize((170, 170), Image.LANCZOS); p = Image.new('RGBA', (150, 150)); p.paste(src, (0, 0), m); ring.alpha_composite(p, (10, 10)); PH_S = shadowed(ring)
+        ring = ring.resize((170, 170), Image.LANCZOS); p = Image.new('RGBA', (150, 150)); p.paste(src, (0, 0), m); ring.alpha_composite(p, (10, 10)); PH_S = shadowed(ring.resize((140, 140), Image.LANCZOS))
     a = smooth(prog(t, t0, t0 + 0.5)) * (1 - smooth(prog(t, D - 0.5, D)))
     if a <= 0: return
-    x = 140 if side == 'L' else W - 140; y = 1600 + math.sin(t * 2.0) * 12
-    put(fr, PH_S, x, y, a, 0.8 + 0.2 * back(prog(t, t0, t0 + 0.6)))
+    # 23 ديسمبر: طلب الأستاذ محمد — الصورة أعلى، في منتصف الشاشة يمين/يسار، تنزلق للداخل وتختفي بنعومة
+    off = (1 - a) * 170; x = (78 - off) if side == 'L' else (W - 78 + off); y = 960 + math.sin(t * 2.0) * 14
+    put(fr, PH_S, x, y, a, 0.85 + 0.15 * back(prog(t, t0, t0 + 0.6)))
 
 AG = {'D': ('Dots', 'OpenAI', (245, 180, 0), (255, 246, 214)), 'M': ('Muse', 'Meta', (59, 130, 246), (226, 236, 255)),
       'G': ('Grok Bot', 'xAI', (17, 24, 39), (232, 234, 240)), 'C': ('Claude Duet', 'Anthropic', (217, 119, 87), (253, 236, 226))}
