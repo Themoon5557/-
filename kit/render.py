@@ -75,7 +75,7 @@ def circle_crop(src, cx, cy, r, out):
     m = Image.new('L', im.size, 0); ImageDraw.Draw(m).ellipse((0, 0, im.width - 1, im.height - 1), 255)
     im.putalpha(m); return im.resize((out, out), Image.LANCZOS)
 
-LOGO_SRC = '/home/claude/work/logo_src.png'; PHOTO_SRC = '/home/claude/work/photo_src.png'
+LOGO_SRC = '/home/claude/work/logo_src_tp.png'; PHOTO_SRC = '/home/claude/work/photo_src.png'  # 26 ديسمبر: شعار Tech Pulse بدل AI PULSE
 
 # ---------- background ----------
 def make_bg(base=NAVY):
@@ -139,7 +139,7 @@ def draw_glow_line(frame, pts, dot=True):
 # ---------- rights strip ----------
 PHOTO_S = circle_crop(PHOTO_SRC, 285, 285, 278, 64)
 _n = text_img('MOHAMED ELKHOULI', 700, 30, WHITE, rtl=False)
-_s = text_img('نبض الذكاء الاصطناعي • AI PULSE', 500, 24, (125, 211, 252))
+_s = text_img('Tech Pulse • نبض التقنية', 500, 24, (125, 211, 252))
 _row_w = PHOTO_S.width + 14 + _n.width
 STRIP = Image.new('RGBA', (max(_row_w, _s.width) + 20, 64 + 8 + _s.height), (0, 0, 0, 0))
 _x0 = (STRIP.width - _row_w) // 2
@@ -154,7 +154,7 @@ def topbar(frame, color):
 
 # ---------- scenes ----------
 LOGO_BIG = circle_crop(LOGO_SRC, 469, 372, 300, 440)
-TITLE = text_img('نبض الذكاء الاصطناعي', 900, 96, WHITE)
+TITLE = text_img('نبض التقنية', 900, 96, WHITE)
 AIP = text_img('AI ⚡ PULSE'.replace('⚡', '•'), 800, 54, CYAN, rtl=False)
 PHOTO_M = circle_crop(PHOTO_SRC, 285, 285, 278, 190)
 NAME_I = text_img('MOHAMED ELKHOULI', 700, 40, MUTED, rtl=False)
@@ -282,7 +282,7 @@ def scene_tip(t, D):
 
 WHITE_BG = Image.new('RGBA', (W, H), WHITE + (255,))
 LOGO_C = circle_crop(LOGO_SRC, 469, 372, 300, 420)
-CT = text_img('نبض الذكاء الاصطناعي', 900, 84, NAVY); CA = text_img('AI PULSE', 800, 54, TEAL, rtl=False)
+CT = text_img('نبض التقنية', 900, 84, NAVY); CA = text_img('TECH PULSE', 800, 54, TEAL, rtl=False)
 CF = rrect(800, 140, 70, NAVY); _cf = text_img('تابعنا ليصلك كل جديد', 800, 62, WHITE); CF.alpha_composite(_cf, ((800 - _cf.width) // 2, (140 - _cf.height) // 2))
 PH_C = circle_crop(PHOTO_SRC, 285, 285, 278, 170); NM_C = text_img('MOHAMED ELKHOLY', 700, 36, NAVY, rtl=False)
 def scene_close(t, D):

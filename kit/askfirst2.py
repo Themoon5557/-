@@ -93,7 +93,7 @@ def card(title, col, good):
     tt = text_img(title, 900, 56, col); c.alpha_composite(tt, ((420 - tt.width) // 2, 36))
     for k in range(6): d.rounded_rectangle((40, 150 + k * 58, 380 - (k % 3) * 50, 176 + k * 58), 10, fill=((187, 247, 208) if good else (226, 232, 240)) + (255,))
     return shadowed(c)
-CA = card('رد عام', (148, 163, 184), False); CB = card('رد لك أنت', GRN, True)
+CARD_A = card('رد عام', (148, 163, 184), False); CARD_B = card('رد لك أنت', GRN, True)
 def xmark(s=110):
     c = rrect(s, s, s // 2, RED); d = ImageDraw.Draw(c); m = s * 0.3
     d.line((m, m, s - m, s - m), fill=WH + (255,), width=12); d.line((s - m, m, m, s - m), fill=WH + (255,), width=12); return c
@@ -101,9 +101,9 @@ XM = xmark()
 def s_4(t, D):
     fr = BGV.copy(); header(fr, t, TAG)
     appear(fr, text_img('والنتيجة؟', 900, 110, INK), W / 2, 330, t, 0.05, 0.4)
-    put(fr, CA, W / 2 + 225, 880, smooth(prog(t, 0.25, 0.6)))
+    put(fr, CARD_A, W / 2 + 225, 880, smooth(prog(t, 0.25, 0.6)))
     if t > 0.3 * D: put(fr, XM, W / 2 + 225, 1180, smooth(prog(t, 0.3 * D, 0.3 * D + 0.3)), 1.0)
-    b = smooth(prog(t, 0.42 * D, 0.42 * D + 0.4)); put(fr, CB, W / 2 - 225, 880, b, 0.85 + 0.15 * back(b))
+    b = smooth(prog(t, 0.42 * D, 0.42 * D + 0.4)); put(fr, CARD_B, W / 2 - 225, 880, b, 0.85 + 0.15 * back(b))
     if t > 0.6 * D: put(fr, CHK, W / 2 - 225, 1180, smooth(prog(t, 0.6 * D, 0.6 * D + 0.3)), 1.8)
     stripl(fr, t); trans(fr, t, D); return fr
 

@@ -11,7 +11,7 @@ def make_bg():
     blob = Image.new('RGBA', (W, H), COR + (0,)); blob.putalpha(g.filter(ImageFilter.GaussianBlur(160)).point(lambda v: int(v * 0.10)))
     b.alpha_composite(blob); return b
 BGV = make_bg()
-_n2 = text_img('MOHAMED ELKHOULI', 700, 30, INK, rtl=False); _s2 = text_img('نبض الذكاء الاصطناعي • AI PULSE', 500, 24, COR)
+_n2 = text_img('MOHAMED ELKHOULI', 700, 30, INK, rtl=False); _s2 = text_img('Tech Pulse • نبض التقنية', 500, 24, COR)
 _rw = PHOTO_S.width + 14 + _n2.width
 STRIPL = Image.new('RGBA', (max(_rw, _s2.width) + 20, 64 + 8 + _s2.height), (0, 0, 0, 0)); _x = (STRIPL.width - _rw) // 2
 STRIPL.alpha_composite(PHOTO_S, (_x, 0)); STRIPL.alpha_composite(_n2, (_x + PHOTO_S.width + 14, (64 - _n2.height) // 2)); STRIPL.alpha_composite(_s2, ((STRIPL.width - _s2.width) // 2, 68))
@@ -98,7 +98,7 @@ def plus_icon(size=110, col=WHT):
     d.rounded_rectangle((42 * S, 15 * S, 58 * S, 85 * S), 8 * S, fill=col + (255,)); d.rounded_rectangle((15 * S, 42 * S, 85 * S, 58 * S), 8 * S, fill=col + (255,))
     return im.resize((size, size), Image.LANCZOS)
 CT1 = text_img('استفدت؟', 900, 110, INK); CT2 = text_img('خلّك معنا', 800, 64, COR)
-BTN = [('شارك المقطع', 'مع أصحابك وزملائك', share_icon, (59, 130, 246)), ('تابع الحساب', 'نبض الذكاء الاصطناعي', plus_icon, COR), ('فعّل التنبيهات', 'ليصلك كل جديد', bell_icon, NAV)]
+BTN = [('شارك المقطع', 'مع أصحابك وزملائك', share_icon, (59, 130, 246)), ('تابع الحساب', 'Tech Pulse | نبض التقنية', plus_icon, COR), ('فعّل التنبيهات', 'ليصلك كل جديد', bell_icon, NAV)]
 def ctacard(lab, sub, ic, col, done):
     c = rrect(920, 210, 40, WHT, 255, outline=(col + (255,)) if done else LINE + (255,), ow=4)
     cir = rrect(130, 130, 65, col); cir.alpha_composite(ic(80), (25, 25)); c.alpha_composite(cir, (920 - 40 - 130, 40))
