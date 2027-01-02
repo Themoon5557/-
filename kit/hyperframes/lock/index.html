@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="gsap.min.js"></script>
+    <style>
+      @font-face { font-family: 'Readex'; src: url('ar.woff2') format('woff2'); font-weight: 700; }
+      @font-face { font-family: 'ReadexLa'; src: url('la.woff2') format('woff2'); font-weight: 700; }
+      :root { --ink: #0a1026; --cyan: #22d3ee; --violet: #8b5cf6; --coral: #fb7185; --green: #16a34a; --red: #ef4444; --line: #e2e8f0; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #f8f6f0; }
+      #root { width: 100%; height: 100%; position: relative; font-family: 'Readex', 'ReadexLa', sans-serif; font-weight: 700; direction: rtl; }
+      .scene { position: absolute; inset: 0; overflow: hidden; }
+      .bg { position: absolute; inset: 0; background: url('chrome.png') center/cover; }
+      .cam { position: absolute; inset: 0; transform-origin: 50% 45%; }
+      .line { position: absolute; width: 100%; text-align: center; line-height: 1.35; }
+      .w { display: inline-block; }
+      .grad { background: linear-gradient(90deg, var(--cyan), var(--violet), var(--coral)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .row { position: absolute; left: 50%; width: 860px; margin-left: -430px; height: 190px; background: #fff; border: 4px solid var(--line); border-radius: 44px; box-shadow: 0 18px 40px rgba(10,16,38,.10); display: flex; align-items: center; gap: 30px; padding: 0 40px; }
+      .av { width: 120px; height: 120px; border-radius: 50%; background: #cbd5e1; flex: none; }
+      .txt { flex: 1; text-align: right; }
+      .t1 { font-size: 58px; color: var(--ink); line-height: 1.3; }
+      .t2 { font-size: 42px; color: #64748b; line-height: 1.4; }
+      #eye { position: absolute; top: 860px; left: 50%; width: 380px; height: 240px; margin-left: -190px; }
+      #qmark { position: absolute; top: 820px; left: 640px; width: 130px; height: 130px; border-radius: 50%; background: var(--red); color: #fff; font-size: 96px; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 30px rgba(239,68,68,.35); }
+      .me { position: absolute; width: 170px; height: 170px; top: 1500px; }
+      #bs { position: absolute; inset: 0; background: var(--ink); display: flex; align-items: center; justify-content: center; }
+      #bs span { font-size: 300px; color: #fff; }
+      .bar { position: absolute; left: 0; width: 100%; height: 14px; background: var(--red); }
+      #lk { position: absolute; top: 760px; left: 120px; width: 210px; height: 250px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="8.15" data-width="1080" data-height="1920">
+
+      <div id="s1" class="scene clip" data-start="0" data-duration="4.83" data-track-index="0">
+        <div class="bg"></div>
+        <div class="cam" id="cam1">
+          <div id="a" class="line" style="top:330px;font-size:100px;color:var(--ink)"><span class="w">محادثة</span> <span class="w">خاصة…</span></div>
+          <div class="row" id="r1" style="top:540px"><div class="av"></div><div class="txt"><div class="t1">محادثة مهمة</div><div class="t2">رسالة خاصة جدًا…</div></div></div>
+          <svg id="eye" viewBox="0 0 380 240">
+            <path d="M20 120 Q190 -40 360 120 Q190 280 20 120 Z" fill="#fff" stroke="#0a1026" stroke-width="22" stroke-linejoin="round" />
+            <circle id="pupil" cx="190" cy="120" r="52" fill="#0a1026" />
+            <circle cx="208" cy="102" r="14" fill="#fff" />
+          </svg>
+          <div id="qmark">؟</div>
+          <div id="b" class="line" style="top:1210px;font-size:106px"><span class="w grad">وأي</span> <span class="w grad">واحد</span> <span class="w grad">يشوفها؟</span></div>
+        </div>
+        <img class="me" id="me1" src="me.png" style="right:-7px" />
+      </div>
+
+      <div id="s2" class="scene clip" data-start="4.83" data-duration="0.87" data-track-index="1">
+        <div id="bs"><span>بس…</span></div>
+        <div class="bar" style="top:0"></div><div class="bar" style="bottom:0"></div>
+      </div>
+
+      <div id="s3" class="scene clip" data-start="5.7" data-duration="2.45" data-track-index="2">
+        <div class="bg"></div>
+        <div class="cam" id="cam3">
+          <div id="c" class="line" style="top:330px;font-size:110px;color:var(--ink)"><span class="w">فيه</span> <span class="w">قفل</span></div>
+          <div id="d" class="line" style="top:490px;font-size:150px"><span class="w grad">لكل</span> <span class="w grad">محادثة!</span></div>
+          <div class="row" id="r3" style="top:800px;border-color:var(--green)"><div class="av"></div><div class="txt"><div class="t1">محادثة مهمة</div><div class="t2" id="prev">رسالة خاصة جدًا…</div></div></div>
+          <svg id="lk" viewBox="0 0 210 250">
+            <path d="M48 110 V72 A57 57 0 0 1 162 72 V110" fill="none" stroke="#16a34a" stroke-width="26" stroke-linecap="round" />
+            <rect x="10" y="100" width="190" height="145" rx="34" fill="#16a34a" />
+            <circle cx="105" cy="160" r="20" fill="#fff" /><rect x="96" y="165" width="18" height="42" rx="6" fill="#fff" />
+          </svg>
+        </div>
+        <img class="me" id="me3" src="me.png" style="left:-7px" />
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#cam1", { scale: 1 }, { scale: 1.04, duration: 4.83, ease: "none" }, 0);
+      tl.from("#a .w", { y: 60, opacity: 0, duration: 0.45, stagger: 0.2, ease: "power3.out" }, 0);
+      tl.from("#r1", { y: 80, opacity: 0, duration: 0.55, ease: "power3.out" }, 0.5);
+      tl.from("#eye", { scaleY: 0, opacity: 0, duration: 0.45, ease: "back.out(1.8)", transformOrigin: "50% 50%" }, 2.1);
+      tl.to("#pupil", { attr: { cx: 150 }, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut" }, 2.6);
+      tl.from("#qmark", { scale: 0, rotation: -30, duration: 0.45, ease: "back.out(2)" }, 2.5);
+      tl.from("#b .w", { y: 80, opacity: 0, scale: 0.85, duration: 0.45, stagger: 0.3, ease: "back.out(1.6)" }, 2.3);
+      tl.from("#me1", { x: 170, opacity: 0, duration: 0.6, ease: "power3.out" }, 0.4);
+      tl.from("#bs span", { scale: 1.45, opacity: 0, duration: 0.3, ease: "power4.out" }, 4.83);
+      tl.fromTo("#cam3", { scale: 1 }, { scale: 1.04, duration: 2.45, ease: "none" }, 5.7);
+      tl.from("#c .w", { y: 60, opacity: 0, duration: 0.4, stagger: 0.2, ease: "power3.out" }, 5.72);
+      tl.from("#d .w", { scale: 0.7, opacity: 0, duration: 0.5, stagger: 0.25, ease: "back.out(1.7)" }, 6.35);
+      tl.from("#r3", { y: 100, opacity: 0, duration: 0.5, ease: "power3.out" }, 5.8);
+      tl.from("#lk", { scale: 0, opacity: 0, duration: 0.5, ease: "back.out(2)", transformOrigin: "50% 60%" }, 6.3);
+      tl.to("#prev", { filter: "blur(10px)", duration: 0.4 }, 6.4);
+      tl.from("#me3", { x: -170, opacity: 0, duration: 0.6, ease: "power3.out" }, 5.9);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
